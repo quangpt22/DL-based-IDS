@@ -1,0 +1,24 @@
+model:
+  hidden_dims: [64, 32]
+  latent_dim: 16
+
+training:
+  learning_rate: 0.001
+  batch_size: 256
+  max_epochs: 100
+  patience: 10
+
+seeds: [0, 1, 2]
+
+normalization:
+  epsilon: 0.00000001
+  min_std: 0.1
+
+threshold:
+  method: youden_j
+  min_proxy_samples: 30
+
+tuning:
+  seed: 0
+  latent_dims: [8, 16]
+  learning_rates: [0.001]

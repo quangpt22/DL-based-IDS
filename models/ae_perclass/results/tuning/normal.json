@@ -1,0 +1,145 @@
+{
+    "dataset": "normal",
+    "holdout_id": null,
+    "tuning_seed": 0,
+    "selection_metric": "val_macro_f1",
+    "tie_breakers": [
+        "val_accuracy",
+        "smaller_latent_dim"
+    ],
+    "candidates": [
+        {
+            "candidate": "candidate_1",
+            "latent_dim": 8,
+            "learning_rate": 0.001,
+            "val_accuracy": 0.9745183557127649,
+            "val_macro_f1": 0.9431995478301508,
+            "train_seconds": 154.33167510014027,
+            "config": {
+                "model": {
+                    "hidden_dims": [
+                        64,
+                        32
+                    ],
+                    "latent_dim": 8
+                },
+                "training": {
+                    "learning_rate": 0.001,
+                    "batch_size": 256,
+                    "max_epochs": 100,
+                    "patience": 10
+                },
+                "seeds": [
+                    0,
+                    1,
+                    2
+                ],
+                "normalization": {
+                    "epsilon": 1e-08,
+                    "min_std": 0.1
+                },
+                "threshold": {
+                    "method": "youden_j",
+                    "min_proxy_samples": 30
+                },
+                "tuning": {
+                    "seed": 0,
+                    "latent_dims": [
+                        8,
+                        16
+                    ],
+                    "learning_rates": [
+                        0.001
+                    ]
+                }
+            }
+        },
+        {
+            "candidate": "candidate_2",
+            "latent_dim": 16,
+            "learning_rate": 0.001,
+            "val_accuracy": 0.9772313609670662,
+            "val_macro_f1": 0.946027003291185,
+            "train_seconds": 208.76036390010267,
+            "config": {
+                "model": {
+                    "hidden_dims": [
+                        64,
+                        32
+                    ],
+                    "latent_dim": 16
+                },
+                "training": {
+                    "learning_rate": 0.001,
+                    "batch_size": 256,
+                    "max_epochs": 100,
+                    "patience": 10
+                },
+                "seeds": [
+                    0,
+                    1,
+                    2
+                ],
+                "normalization": {
+                    "epsilon": 1e-08,
+                    "min_std": 0.1
+                },
+                "threshold": {
+                    "method": "youden_j",
+                    "min_proxy_samples": 30
+                },
+                "tuning": {
+                    "seed": 0,
+                    "latent_dims": [
+                        8,
+                        16
+                    ],
+                    "learning_rates": [
+                        0.001
+                    ]
+                }
+            }
+        }
+    ],
+    "best_candidate": "candidate_2",
+    "best_val_accuracy": 0.9772313609670662,
+    "best_val_macro_f1": 0.946027003291185,
+    "best_config": {
+        "model": {
+            "hidden_dims": [
+                64,
+                32
+            ],
+            "latent_dim": 16
+        },
+        "training": {
+            "learning_rate": 0.001,
+            "batch_size": 256,
+            "max_epochs": 100,
+            "patience": 10
+        },
+        "seeds": [
+            0,
+            1,
+            2
+        ],
+        "normalization": {
+            "epsilon": 1e-08,
+            "min_std": 0.1
+        },
+        "threshold": {
+            "method": "youden_j",
+            "min_proxy_samples": 30
+        },
+        "tuning": {
+            "seed": 0,
+            "latent_dims": [
+                8,
+                16
+            ],
+            "learning_rates": [
+                0.001
+            ]
+        }
+    }
+}
