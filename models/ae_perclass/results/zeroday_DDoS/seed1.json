@@ -1,0 +1,279 @@
+{
+    "holdout_class": "DDoS",
+    "auroc": 0.9829340358579524,
+    "detection_rate": 0.991025,
+    "false_alarm_rate": 0.12729789350750464,
+    "destination_breakdown": {
+        "BENIGN": 359,
+        "Bot": 0,
+        "DoS GoldenEye": 0,
+        "DoS Hulk": 0,
+        "DoS Slowhttptest": 0,
+        "DoS slowloris": 0,
+        "FTP-Patator": 0,
+        "PortScan": 0,
+        "SSH-Patator": 0,
+        "Web Attack": 0,
+        "SUSPICIOUS": 39641
+    },
+    "destination_percentages": {
+        "BENIGN": 0.008975,
+        "Bot": 0.0,
+        "DoS GoldenEye": 0.0,
+        "DoS Hulk": 0.0,
+        "DoS Slowhttptest": 0.0,
+        "DoS slowloris": 0.0,
+        "FTP-Patator": 0.0,
+        "PortScan": 0.0,
+        "SSH-Patator": 0.0,
+        "Web Attack": 0.0,
+        "SUSPICIOUS": 0.991025
+    },
+    "open_set_macro_f1": 0.8990770178005996,
+    "known_macro_f1": 0.942428209624014,
+    "accuracy_per_class": {
+        "BENIGN": 0.9981666666666666,
+        "Bot": 0.6061643835616438,
+        "DoS GoldenEye": 0.98378728923476,
+        "DoS Hulk": 0.9746666666666667,
+        "DoS Slowhttptest": 0.9936305732484076,
+        "DoS slowloris": 0.9602977667493796,
+        "FTP-Patator": 0.9640044994375703,
+        "PortScan": 0.9748333333333333,
+        "SSH-Patator": 0.8923395445134575,
+        "Web Attack": 0.8043478260869565
+    },
+    "n_unseen": 40000,
+    "n_known": 23119,
+    "n_unseen_detected": 39641,
+    "n_false_alarms": 2943,
+    "confusion_matrix": [
+        [
+            4844,
+            1,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1149
+        ],
+        [
+            115,
+            166,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            11
+        ],
+        [
+            5,
+            0,
+            1319,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            217
+        ],
+        [
+            33,
+            0,
+            8,
+            5058,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            901
+        ],
+        [
+            0,
+            0,
+            0,
+            0,
+            672,
+            3,
+            0,
+            0,
+            0,
+            0,
+            110
+        ],
+        [
+            1,
+            0,
+            0,
+            0,
+            1,
+            690,
+            0,
+            0,
+            0,
+            0,
+            114
+        ],
+        [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            755,
+            0,
+            1,
+            0,
+            131
+        ],
+        [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5791,
+            0,
+            0,
+            208
+        ],
+        [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            391,
+            0,
+            86
+        ],
+        [
+            49,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            257,
+            16
+        ],
+        [
+            359,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            39641
+        ]
+    ],
+    "confusion_matrix_labels": [
+        "BENIGN",
+        "Bot",
+        "DoS GoldenEye",
+        "DoS Hulk",
+        "DoS Slowhttptest",
+        "DoS slowloris",
+        "FTP-Patator",
+        "PortScan",
+        "SSH-Patator",
+        "Web Attack",
+        "SUSPICIOUS"
+    ],
+    "model": "ae_perclass",
+    "dataset": "zeroday_DDoS",
+    "mode": "zeroday",
+    "seed": 1,
+    "threshold": 0.9966882803670581,
+    "threshold_info": {
+        "threshold": 0.9966882803670581,
+        "method": "youden_j",
+        "n_positive_proxy": 639,
+        "n_negative_proxy": 22480,
+        "proxy_tpr": 0.6604068857589984,
+        "proxy_fpr": 0.10920818505338079,
+        "proxy_youden_j": 0.5511987007056176,
+        "validation_flag_rate": 0.12444309874994593
+    },
+    "train_seconds": 207.3310629001353,
+    "inference_seconds": 1.0783313000574708,
+    "inference_ms_per_flow": 0.017084099875750103,
+    "n_test": 63119,
+    "n_features": 69,
+    "n_known_classes": 10,
+    "known_classes": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+    ],
+    "config": {
+        "model": {
+            "hidden_dims": [
+                64,
+                32
+            ],
+            "latent_dim": 16
+        },
+        "training": {
+            "learning_rate": 0.001,
+            "batch_size": 256,
+            "max_epochs": 100,
+            "patience": 10
+        },
+        "seeds": [
+            0,
+            1,
+            2
+        ],
+        "normalization": {
+            "epsilon": 1e-08,
+            "min_std": 0.1
+        },
+        "threshold": {
+            "method": "youden_j",
+            "min_proxy_samples": 30
+        },
+        "tuning": {
+            "seed": 0,
+            "latent_dims": [
+                8,
+                16
+            ],
+            "learning_rates": [
+                0.001
+            ]
+        }
+    }
+}
