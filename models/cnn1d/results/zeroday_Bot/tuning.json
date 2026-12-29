@@ -1,0 +1,159 @@
+{
+  "settings": {
+    "base": {
+      "channels": [
+        32,
+        64
+      ],
+      "kernel_size": 3,
+      "pool_size": 4,
+      "hidden_dim": 128,
+      "dropout": 0.3,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "epochs": 50,
+      "patience": 7,
+      "min_delta": 0.0001,
+      "device": "auto",
+      "min_proxy_samples": 30,
+      "fallback_fpr": 0.01
+    },
+    "grid": [
+      {},
+      {
+        "kernel_size": 5
+      },
+      {
+        "dropout": 0.5
+      },
+      {
+        "learning_rate": 0.0005
+      }
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "tuning_seed": 0,
+    "cpu_threads": 4
+  },
+  "selected": {
+    "channels": [
+      32,
+      64
+    ],
+    "kernel_size": 5,
+    "pool_size": 4,
+    "hidden_dim": 128,
+    "dropout": 0.3,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "epochs": 50,
+    "patience": 7,
+    "min_delta": 0.0001,
+    "device": "auto",
+    "min_proxy_samples": 30,
+    "fallback_fpr": 0.01
+  },
+  "trials": [
+    {
+      "config": {
+        "channels": [
+          32,
+          64
+        ],
+        "kernel_size": 3,
+        "pool_size": 4,
+        "hidden_dim": 128,
+        "dropout": 0.3,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 256,
+        "epochs": 50,
+        "patience": 7,
+        "min_delta": 0.0001,
+        "device": "auto",
+        "min_proxy_samples": 30,
+        "fallback_fpr": 0.01
+      },
+      "val_macro_f1": 0.9951331990276918,
+      "epoch": 18,
+      "seed": 0
+    },
+    {
+      "config": {
+        "channels": [
+          32,
+          64
+        ],
+        "kernel_size": 5,
+        "pool_size": 4,
+        "hidden_dim": 128,
+        "dropout": 0.3,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 256,
+        "epochs": 50,
+        "patience": 7,
+        "min_delta": 0.0001,
+        "device": "auto",
+        "min_proxy_samples": 30,
+        "fallback_fpr": 0.01
+      },
+      "val_macro_f1": 0.9965135586075643,
+      "epoch": 25,
+      "seed": 0
+    },
+    {
+      "config": {
+        "channels": [
+          32,
+          64
+        ],
+        "kernel_size": 3,
+        "pool_size": 4,
+        "hidden_dim": 128,
+        "dropout": 0.5,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 256,
+        "epochs": 50,
+        "patience": 7,
+        "min_delta": 0.0001,
+        "device": "auto",
+        "min_proxy_samples": 30,
+        "fallback_fpr": 0.01
+      },
+      "val_macro_f1": 0.9913047337025954,
+      "epoch": 11,
+      "seed": 0
+    },
+    {
+      "config": {
+        "channels": [
+          32,
+          64
+        ],
+        "kernel_size": 3,
+        "pool_size": 4,
+        "hidden_dim": 128,
+        "dropout": 0.3,
+        "learning_rate": 0.0005,
+        "weight_decay": 0.0001,
+        "batch_size": 256,
+        "epochs": 50,
+        "patience": 7,
+        "min_delta": 0.0001,
+        "device": "auto",
+        "min_proxy_samples": 30,
+        "fallback_fpr": 0.01
+      },
+      "val_macro_f1": 0.993215737081069,
+      "epoch": 18,
+      "seed": 0
+    }
+  ]
+}
