@@ -26,7 +26,9 @@ $python = ".\.venv\Scripts\python.exe"
 - inspect_data kiểm tra train và val của cả năm dataset. Nếu thiếu lớp hoặc sai tên Web Attack, kiểm tra lại phiên bản dữ liệu với người phụ trách.
 - --validation-only chỉ tune và ghi tuning.json. Không dùng test để điều chỉnh cấu hình hoặc cách tính threshold.
 - Không có `--resume`, mọi lượt tuning và huấn luyện bắt đầu từ epoch 1, bỏ qua checkpoint cũ và vẫn ghi checkpoint mới.
-- `--resume` dùng lại tuning và các bộ kết quả đã đủ file. Chỉ dùng khi mã nguồn, dữ liệu và cấu hình giữ nguyên. Nếu thay đổi, lưu riêng kết quả cũ rồi chạy lại không có --resume.
+- Với --resume, chương trình kiểm tra mã lần chạy trong checkpoints/<dataset>/active.json trước khi dùng lại tuning, checkpoint và kết quả seed. Khi bắt đầu mới cả nhóm, các bộ chưa tới lượt cũng được đánh dấu chờ để không dùng nhầm kết quả cũ sau gián đoạn.
+- Nếu mã Python trong models/cnn1d, cấu hình, dữ liệu train hoặc validation thay đổi, chương trình yêu cầu chạy mới. Nếu chỉ test thay đổi, kết quả đánh giá được tính lại. Không chạy hai tiến trình đồng thời trong cùng thư mục.
+- Tệp cũ không có mã lần chạy vẫn đọc được để báo cáo nhưng không dùng để resume. Sao lưu results trước khi chạy, vì chạy mới hoặc resume thiếu trạng thái cục bộ sẽ ghi kết quả mới vào cùng đường dẫn.
 - Mặc định chạy cả năm bộ. Để chạy riêng dùng --dataset với normal, zeroday_DDoS, zeroday_PortScan, zeroday_Web_Attack hoặc zeroday_Bot. Khi đó bảng tổng hợp có hậu tố tên dataset.
 - Dùng --config đường_dẫn.yaml cho bản config riêng. device auto chọn CUDA nếu có, có thể đặt cpu. Giữ seed 0, 1, 2 cho lần chạy chính thức.
 

@@ -13,6 +13,7 @@ import yaml
 
 from .evaluate import calibrate, normal, zeroday
 from .inspect_data import DATASETS, load
+from .train import fingerprint, start_run
 from .tuning import fit, tune
 
 ROOT = Path(__file__).resolve().parent
@@ -38,37 +39,44 @@ def plot(model, path):
     plt.close(fig)
 
 
+def current_record(path, run_id):
+    if not path.is_file():
+        return None
+    record = json.loads(path.read_text(encoding="utf8"))
+    return record if record.get("run_id") == run_id else None
+
+
 def run_dataset(name, settings, root=ROOT, resume=False, validation_only=False):
     print("Dataset", name, flush=True)
     d = load(name)
     held = DATASETS[name]
     names = list(d["classes"])
+    directory = root / "checkpoints" / name
+    identity = fingerprint([name, settings, names, list(d["features"])],
+                           d["X_train"], d["y_train"], d["X_val"], d["y_val"], d["w_multi"])
+    run_id = start_run(directory, resume, identity)
     out = root / "results" / name
     out.mkdir(parents=True, exist_ok=True)
     tuning = out / "tuning.json"
-    if resume and tuning.exists():
-        record = json.loads(tuning.read_text(encoding="utf8"))
-        if record["settings"] != settings:
-            raise ValueError("Settings changed. Run again without --resume")
+    record = current_record(tuning, run_id) if resume else None
+    if record:
         cfg = record["selected"]
     else:
         progress = root / "artifacts" / name / "tuning_progress.json"
         progress.parent.mkdir(parents=True, exist_ok=True)
-        completed = []
-        if resume and progress.exists():
-            saved = json.loads(progress.read_text(encoding="utf8"))
-            if saved["settings"] != settings:
-                raise ValueError("Tuning settings changed. Run without --resume")
-            completed = saved["trials"]
+        saved = current_record(progress, run_id) if resume else None
+        completed = saved["trials"] if saved else []
 
         def save_progress(trials):
-            write_json(progress, dict(settings=settings, trials=trials))
+            write_json(progress, dict(run_id=run_id, settings=settings, trials=trials))
 
         cfg, trials = tune(d, settings, completed, save_progress,
-                           root / "checkpoints" / name, resume=resume)
-        write_json(tuning, dict(settings=settings, selected=cfg, trials=trials))
+                           directory, resume=resume, run_id=run_id)
+        write_json(tuning, dict(run_id=run_id, settings=settings, selected=cfg, trials=trials))
     if validation_only:
         return []
+    # Test data can invalidate cached evaluation, never training or tuning.
+    test_id = fingerprint(name, d["X_test"], d["y_test"])
     rows = []
     for seed in settings["seeds"]:
         prefix = f"seed{seed}"
@@ -77,12 +85,13 @@ def run_dataset(name, settings, root=ROOT, resume=False, validation_only=False):
         cm_file = out / f"confusion_matrix_{prefix}.csv"
         chart = out / f"training_{prefix}.png"
         if resume and all(f.exists() for f in [path, cm_file, chart, artifacts / "model.pt"]):
-            row = json.loads(path.read_text(encoding="utf8"))
-            if row["config"] == cfg and row["seed"] == seed and row["dataset"] == name:
+            row = current_record(path, run_id)
+            if (row and row.get("test_id") == test_id and row["config"] == cfg
+                    and row["seed"] == seed and row["dataset"] == name):
                 rows.append(row)
                 continue
         print(name, prefix, flush=True)
-        model = fit(d, cfg, seed, root / "checkpoints" / name / prefix, resume=resume)
+        model = fit(d, cfg, seed, directory / prefix, resume=resume, run_id=run_id)
         calibration = None
         if held:
             model.threshold, calibration = calibrate(
@@ -102,7 +111,7 @@ def run_dataset(name, settings, root=ROOT, resume=False, validation_only=False):
             writer.writerow(["actual / predicted", *labels])
             for label, counts in zip(labels, cm):
                 writer.writerow([label, *counts])
-        row = dict(dataset=name, seed=seed, threshold=model.threshold,
+        row = dict(run_id=run_id, test_id=test_id, dataset=name, seed=seed, threshold=model.threshold,
                    calibration=calibration, config=cfg, train_seconds=model.train_seconds,
                    best_epoch=model.best_epoch, val_macro_f1=model.best_f1,
                    known_ids=model.classes_.tolist(), classes=names,
@@ -135,6 +144,17 @@ def summarize(groups, path):
         writer.writerows(rows)
 
 
+def run_group(names, cfg, root, resume=False, validation_only=False):
+    names = list(names)
+    if not resume:
+        # If interrupted on dataset 1, --resume must not skip datasets 2..5
+        # just because they still have results from an earlier invocation.
+        for name in names:
+            start_run(root / "checkpoints" / name, False, None)
+    return [run_dataset(name, cfg, root, resume=resume, validation_only=validation_only)
+            for name in names]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, default=ROOT / "config.yaml")
@@ -145,8 +165,7 @@ def main():
     cfg = yaml.safe_load(args.config.read_text(encoding="utf8"))
     torch.set_num_threads(cfg["cpu_threads"])
     names = [args.dataset] if args.dataset else DATASETS
-    groups = [run_dataset(name, cfg, resume=args.resume, validation_only=args.validation_only)
-              for name in names]
+    groups = run_group(names, cfg, ROOT, args.resume, args.validation_only)
     if not args.validation_only:
         filename = f"summary_{args.dataset}.csv" if args.dataset else "summary.csv"
         summarize(groups, ROOT / "results" / filename)
@@ -154,4 +173,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

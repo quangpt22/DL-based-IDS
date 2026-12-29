@@ -1,5 +1,9 @@
 """Fit using only train and validation. Restore the best validation checkpoint."""
+import hashlib
+import json
 import math
+from pathlib import Path
+from uuid import uuid4
 from time import perf_counter
 
 import numpy as np
@@ -8,7 +12,38 @@ from sklearn.metrics import f1_score
 from torch.utils.data import DataLoader, TensorDataset
 
 
-def train(model, X, y, Xv, yv, weights, *, checkpoint_dir=None, resume=False):
+def fingerprint(metadata, *arrays):
+    """Bind reuse to source and array contents, not only tensor dimensions."""
+    digest = hashlib.sha256(json.dumps(metadata, sort_keys=True).encode())
+    for path in sorted(Path(__file__).parent.glob("*.py")):
+        digest.update(path.name.encode())
+        digest.update(path.read_text(encoding="utf8").encode())
+    for array in arrays:
+        a = np.ascontiguousarray(array)
+        digest.update(str((a.shape, a.dtype.str)).encode())
+        digest.update(memoryview(a).cast("B"))
+    return digest.hexdigest()
+
+
+def start_run(folder, resume, identity):
+    """Publish a fresh generation before writing any checkpoint or progress."""
+    folder.mkdir(parents=True, exist_ok=True)
+    marker = folder / "active.json"
+    if resume and marker.exists():
+        active = json.loads(marker.read_text(encoding="utf8"))
+        # An all-dataset run reserves every dataset before training the first.
+        if active["identity"] is not None:
+            if active["identity"] != identity:
+                raise ValueError("Source, data or settings changed. Restart without --resume.")
+            return active["run_id"]
+    run_id = uuid4().hex
+    tmp = marker.with_suffix(".part")
+    tmp.write_text(json.dumps(dict(identity=identity, run_id=run_id)), encoding="utf8")
+    tmp.replace(marker)
+    return run_id
+
+
+def train(model, X, y, Xv, yv, weights, *, checkpoint_dir=None, resume=False, run_id=None):
     cfg, net, device = model.config, model.net, model.device
 
     def loader(x, target, shuffle):
@@ -59,20 +94,25 @@ def train(model, X, y, Xv, yv, weights, *, checkpoint_dir=None, resume=False):
     elapsed = 0.0
     signature = (cfg, int(model.seed), model.classes_.tolist(), list(X.shape))
     if folder:
-        folder.mkdir(parents=True, exist_ok=True)
+        if run_id is None:
+            run_id = start_run(folder, resume, fingerprint(signature, X, y, Xv, yv, weights))
+        else:
+            folder.mkdir(parents=True, exist_ok=True)
     if folder and resume:
         states = []
         paths = list(folder.glob("slot*.pt"))
         for path in paths:
             try:
                 item = torch.load(path, map_location="cpu", weights_only=True)
+                if item.get("run_id") != run_id:
+                    continue
                 if item["signature"] != signature:
                     raise ValueError("Incompatible checkpoint")
                 states.append(item)
             except Exception as exc:
                 print("Skipped invalid checkpoint", path, exc, flush=True)
         if paths and not states:
-            raise RuntimeError(f"No valid checkpoint in {folder}. Choose a new RUN_TAG.")
+            print(f"No usable checkpoint for this run in {folder}. Starting from epoch 1.")
         if states:
             state = max(states, key=lambda s: len(s["history"]))
             net.load_state_dict(state["net"])
@@ -105,7 +145,7 @@ def train(model, X, y, Xv, yv, weights, *, checkpoint_dir=None, resume=False):
         if folder:
             dest = folder / f"slot{i % 2}.pt"
             tmp = dest.with_suffix(".part")
-            torch.save(dict(signature=signature, net=net.state_dict(),
+            torch.save(dict(run_id=run_id, signature=signature, net=net.state_dict(),
                             optimizer=optimizer.state_dict(), history=model.history,
                             best_epoch=model.best_epoch, best_f1=model.best_f1,
                             best=best, reference=reference, stale=stale, elapsed=elapsed,

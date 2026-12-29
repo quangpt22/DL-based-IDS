@@ -44,7 +44,7 @@ class CNN1DClassifier:
         self.threshold = None
 
     def fit(self, X_train, y_train, X_val, y_val, class_weight=None,
-            *, checkpoint_dir=None, resume=False):
+            *, checkpoint_dir=None, resume=False, run_id=None):
         from .train import train
         random.seed(self.seed)
         np.random.seed(self.seed)
@@ -65,7 +65,7 @@ class CNN1DClassifier:
             raise ValueError("Invalid known class weights")
         train(self, X_train, np.searchsorted(self.classes_, y_train),
               X_val, np.searchsorted(self.classes_, y_val), weights,
-              checkpoint_dir=checkpoint_dir, resume=resume)
+              checkpoint_dir=checkpoint_dir, resume=resume, run_id=run_id)
         return self
 
     @torch.inference_mode()
