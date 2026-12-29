@@ -1,0 +1,42 @@
+{
+  "normal": {
+    "hidden_dims": [
+      256,
+      128
+    ],
+    "lr": 0.001,
+    "val_macro_f1": 0.975
+  },
+  "zeroday_DDoS": {
+    "hidden_dims": [
+      128,
+      64
+    ],
+    "lr": 0.0005,
+    "val_macro_f1": 0.97
+  },
+  "zeroday_PortScan": {
+    "hidden_dims": [
+      128,
+      64
+    ],
+    "lr": 0.001,
+    "val_macro_f1": 0.9767
+  },
+  "zeroday_Web_Attack": {
+    "hidden_dims": [
+      128,
+      64
+    ],
+    "lr": 0.0005,
+    "val_macro_f1": 0.9783
+  },
+  "zeroday_Bot": {
+    "hidden_dims": [
+      256,
+      128
+    ],
+    "lr": 0.0005,
+    "val_macro_f1": 0.9962
+  }
+}

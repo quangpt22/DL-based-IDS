@@ -1,0 +1,6 @@
+dataset,accuracy_mean,accuracy_std,macro_f1_mean,macro_f1_std,weighted_f1_mean,weighted_f1_std,benign_false_positive_rate_mean,benign_false_positive_rate_std,attack_detection_rate_mean,attack_detection_rate_std,train_seconds_mean,train_seconds_std,auroc_mean,auroc_std,detection_rate_mean,detection_rate_std,false_alarm_rate_mean,false_alarm_rate_std,open_set_macro_f1_mean,open_set_macro_f1_std,known_macro_f1_mean,known_macro_f1_std
+normal,0.9918,0.0001,0.9711,0.001,0.9923,0.0001,0.0287,0.0005,0.9997,0.0003,194.8867,69.7122,,,,,,,,,,
+zeroday_DDoS,,,,,,,,,,,34.9333,1.1581,0.9394,0.0046,0.7242,0.1133,0.0666,0.0027,0.876,0.0248,0.9719,0.0005
+zeroday_PortScan,,,,,,,,,,,43.2033,7.0774,0.8917,0.0134,0.3987,0.0312,0.0685,0.0054,0.8267,0.0018,0.9736,0.0032
+zeroday_Web_Attack,,,,,,,,,,,44.4833,0.0306,0.966,0.0012,0.9568,0.0005,0.0441,0.0047,0.9242,0.0064,0.9778,0.0008
+zeroday_Bot,,,,,,,,,,,147.9267,0.2831,0.3493,0.02,0.0744,0.1289,0.0451,0.0162,0.8663,0.003,0.9926,0.004

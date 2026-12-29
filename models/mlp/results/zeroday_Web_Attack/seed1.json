@@ -1,0 +1,33 @@
+{
+  "dataset": "zeroday_Web_Attack",
+  "seed": 1,
+  "train_seconds": 44.51,
+  "config": {
+    "hidden_dims": [
+      128,
+      64
+    ],
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "epochs": 50,
+    "patience": 12,
+    "seed": 1
+  },
+  "auroc": 0.964573338928596,
+  "detection_rate": 0.9570695286980868,
+  "false_alarm_rate": 0.049413153691228555,
+  "destination_breakdown": {
+    "SUSPICIOUS": 2051,
+    "BENIGN": 88,
+    "DoS GoldenEye": 4
+  },
+  "destination_breakdown_pct": {
+    "SUSPICIOUS": 0.9571,
+    "BENIGN": 0.0411,
+    "DoS GoldenEye": 0.0019
+  },
+  "open_set_macro_f1": 0.9173420876528348,
+  "known_macro_f1": 0.9768934426062522,
+  "threshold": 0.0077182040051624315
+}

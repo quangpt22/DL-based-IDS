@@ -1,0 +1,35 @@
+{
+  "dataset": "zeroday_PortScan",
+  "seed": 0,
+  "train_seconds": 50.51,
+  "config": {
+    "hidden_dims": [
+      128,
+      64
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 512,
+    "epochs": 50,
+    "patience": 8,
+    "seed": 0
+  },
+  "auroc": 0.9071280894502356,
+  "detection_rate": 0.4005,
+  "false_alarm_rate": 0.07115359660884986,
+  "destination_breakdown": {
+    "SUSPICIOUS": 16020,
+    "BENIGN": 23962,
+    "DoS Hulk": 14,
+    "Web Attack": 4
+  },
+  "destination_breakdown_pct": {
+    "SUSPICIOUS": 0.4005,
+    "BENIGN": 0.599,
+    "DoS Hulk": 0.0003,
+    "Web Attack": 0.0001
+  },
+  "open_set_macro_f1": 0.8262680156663762,
+  "known_macro_f1": 0.9758564504214456,
+  "threshold": 0.004522600021700573
+}
