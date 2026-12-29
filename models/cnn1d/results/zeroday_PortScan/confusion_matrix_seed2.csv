@@ -1,0 +1,12 @@
+actual / predicted,BENIGN,Bot,DDoS,DoS GoldenEye,DoS Hulk,DoS Slowhttptest,DoS slowloris,FTP-Patator,SSH-Patator,Web Attack,SUSPICIOUS
+BENIGN,5700,4,0,0,0,1,0,0,0,0,295
+Bot,0,177,0,0,0,0,0,0,0,0,115
+DDoS,0,0,5991,0,0,0,0,0,0,0,9
+DoS GoldenEye,0,0,0,1465,0,0,0,0,0,0,77
+DoS Hulk,1,0,0,0,5921,0,0,0,0,0,78
+DoS Slowhttptest,0,0,0,0,0,700,2,0,0,0,83
+DoS slowloris,1,0,0,1,0,0,781,0,0,0,23
+FTP-Patator,0,0,0,0,0,0,0,859,0,0,30
+SSH-Patator,0,0,0,0,0,0,0,0,481,0,2
+Web Attack,0,0,0,0,0,0,0,0,0,310,12
+SUSPICIOUS,22866,0,32,0,21,0,0,0,157,64,16860

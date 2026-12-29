@@ -1,0 +1,506 @@
+{
+  "dataset": "normal",
+  "seed": 2,
+  "threshold": null,
+  "calibration": null,
+  "config": {
+    "channels": [
+      32,
+      64
+    ],
+    "kernel_size": 5,
+    "pool_size": 4,
+    "hidden_dim": 128,
+    "dropout": 0.3,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "epochs": 50,
+    "patience": 7,
+    "min_delta": 0.0001,
+    "device": "auto",
+    "min_proxy_samples": 30,
+    "fallback_fpr": 0.01
+  },
+  "train_seconds": 63.08833617500113,
+  "best_epoch": 14,
+  "val_macro_f1": 0.9743147952575503,
+  "known_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "classes": [
+    "BENIGN",
+    "Bot",
+    "DDoS",
+    "DoS GoldenEye",
+    "DoS Hulk",
+    "DoS Slowhttptest",
+    "DoS slowloris",
+    "FTP-Patator",
+    "PortScan",
+    "SSH-Patator",
+    "Web Attack"
+  ],
+  "features": [
+    "Destination Port",
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Max",
+    "Fwd Packet Length Min",
+    "Fwd Packet Length Mean",
+    "Fwd Packet Length Std",
+    "Bwd Packet Length Max",
+    "Bwd Packet Length Min",
+    "Bwd Packet Length Mean",
+    "Bwd Packet Length Std",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Flow IAT Max",
+    "Flow IAT Min",
+    "Fwd IAT Total",
+    "Fwd IAT Mean",
+    "Fwd IAT Std",
+    "Fwd IAT Max",
+    "Fwd IAT Min",
+    "Bwd IAT Total",
+    "Bwd IAT Mean",
+    "Bwd IAT Std",
+    "Bwd IAT Max",
+    "Bwd IAT Min",
+    "Fwd PSH Flags",
+    "Fwd URG Flags",
+    "Fwd Header Length",
+    "Bwd Header Length",
+    "Fwd Packets/s",
+    "Bwd Packets/s",
+    "Min Packet Length",
+    "Max Packet Length",
+    "Packet Length Mean",
+    "Packet Length Std",
+    "Packet Length Variance",
+    "FIN Flag Count",
+    "SYN Flag Count",
+    "RST Flag Count",
+    "PSH Flag Count",
+    "ACK Flag Count",
+    "URG Flag Count",
+    "CWE Flag Count",
+    "ECE Flag Count",
+    "Down/Up Ratio",
+    "Average Packet Size",
+    "Avg Fwd Segment Size",
+    "Avg Bwd Segment Size",
+    "Subflow Fwd Packets",
+    "Subflow Fwd Bytes",
+    "Subflow Bwd Packets",
+    "Subflow Bwd Bytes",
+    "Init_Win_bytes_forward",
+    "Init_Win_bytes_backward",
+    "act_data_pkt_fwd",
+    "min_seg_size_forward",
+    "Active Mean",
+    "Active Std",
+    "Active Max",
+    "Active Min",
+    "Idle Mean",
+    "Idle Std",
+    "Idle Max",
+    "Idle Min"
+  ],
+  "device": "cuda",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.35174277424812317,
+      "train_macro_f1": 0.831856561561812,
+      "val_loss": 0.11683915555477142,
+      "val_macro_f1": 0.9265393164939383
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.10247991979122162,
+      "train_macro_f1": 0.9290144852031484,
+      "val_loss": 0.06871593743562698,
+      "val_macro_f1": 0.9456531230744687
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.07709087431430817,
+      "train_macro_f1": 0.9414487417628414,
+      "val_loss": 0.06199853494763374,
+      "val_macro_f1": 0.9414588243756346
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.06658168882131577,
+      "train_macro_f1": 0.9476119128320842,
+      "val_loss": 0.068409264087677,
+      "val_macro_f1": 0.9478819629324434
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.05710497498512268,
+      "train_macro_f1": 0.9520800153510954,
+      "val_loss": 0.04918458312749863,
+      "val_macro_f1": 0.9660969326852826
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.05291111394762993,
+      "train_macro_f1": 0.9552258107061701,
+      "val_loss": 0.04919424280524254,
+      "val_macro_f1": 0.9606919726532284
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.04751826077699661,
+      "train_macro_f1": 0.9592153174174901,
+      "val_loss": 0.03954284265637398,
+      "val_macro_f1": 0.9605140128358701
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.04524997994303703,
+      "train_macro_f1": 0.9600987578293072,
+      "val_loss": 0.04528722167015076,
+      "val_macro_f1": 0.9579995850020002
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.04314775392413139,
+      "train_macro_f1": 0.961249071485862,
+      "val_loss": 0.03700700402259827,
+      "val_macro_f1": 0.973336266136954
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.041797034442424774,
+      "train_macro_f1": 0.9626014738549299,
+      "val_loss": 0.034750159829854965,
+      "val_macro_f1": 0.9694670162136861
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.038500405848026276,
+      "train_macro_f1": 0.9642021678905411,
+      "val_loss": 0.03498902916908264,
+      "val_macro_f1": 0.9712752762884946
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.037717241793870926,
+      "train_macro_f1": 0.9656563718168002,
+      "val_loss": 0.039565492421388626,
+      "val_macro_f1": 0.9719482385486921
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.03683394938707352,
+      "train_macro_f1": 0.9645361998906925,
+      "val_loss": 0.030436107888817787,
+      "val_macro_f1": 0.9692960812184549
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.03599840775132179,
+      "train_macro_f1": 0.9657744855929369,
+      "val_loss": 0.03248906135559082,
+      "val_macro_f1": 0.9743147952575503
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.03496192768216133,
+      "train_macro_f1": 0.9666835860013161,
+      "val_loss": 0.03406193479895592,
+      "val_macro_f1": 0.9732598399551242
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.03311900049448013,
+      "train_macro_f1": 0.9676742642232206,
+      "val_loss": 0.03571758791804314,
+      "val_macro_f1": 0.9704928423803298
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.03119366429746151,
+      "train_macro_f1": 0.9677963144449143,
+      "val_loss": 0.036517467349767685,
+      "val_macro_f1": 0.9691595817823896
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.032594941556453705,
+      "train_macro_f1": 0.9685169893652137,
+      "val_loss": 0.03484256938099861,
+      "val_macro_f1": 0.9734421662343483
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.03153613209724426,
+      "train_macro_f1": 0.9688024269461187,
+      "val_loss": 0.030008332803845406,
+      "val_macro_f1": 0.9727165894961655
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.0294482484459877,
+      "train_macro_f1": 0.9694614883188041,
+      "val_loss": 0.03219657391309738,
+      "val_macro_f1": 0.9690886351308522
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.03129120543599129,
+      "train_macro_f1": 0.9677035004740105,
+      "val_loss": 0.025762872770428658,
+      "val_macro_f1": 0.9726437185240911
+    }
+  ],
+  "confusion_matrix": [
+    [
+      5818,
+      147,
+      1,
+      0,
+      12,
+      4,
+      6,
+      0,
+      3,
+      3,
+      6
+    ],
+    [
+      1,
+      291,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      6,
+      0,
+      5994,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      1540,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      4,
+      5992,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      775,
+      8,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      17,
+      786,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      889,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      5996,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      479,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      320
+    ]
+  ],
+  "confusion_labels": [
+    "BENIGN",
+    "Bot",
+    "DDoS",
+    "DoS GoldenEye",
+    "DoS Hulk",
+    "DoS Slowhttptest",
+    "DoS slowloris",
+    "FTP-Patator",
+    "PortScan",
+    "SSH-Patator",
+    "Web Attack"
+  ],
+  "accuracy": 0.991792300559772,
+  "macro_f1": 0.9732755837370046,
+  "weighted_f1": 0.9922581891364026,
+  "per_class": {
+    "BENIGN": {
+      "precision": 0.9979416809605489,
+      "recall": 0.9696666666666667,
+      "f1": 0.9836010143702452,
+      "support": 6000
+    },
+    "Bot": {
+      "precision": 0.6643835616438356,
+      "recall": 0.9965753424657534,
+      "f1": 0.7972602739726027,
+      "support": 292
+    },
+    "DDoS": {
+      "precision": 0.9998331943286072,
+      "recall": 0.999,
+      "f1": 0.9994164235097958,
+      "support": 6000
+    },
+    "DoS GoldenEye": {
+      "precision": 0.9974093264248705,
+      "recall": 0.9980557355800389,
+      "f1": 0.9977324263038548,
+      "support": 1543
+    },
+    "DoS Hulk": {
+      "precision": 0.9973368841544608,
+      "recall": 0.9986666666666667,
+      "f1": 0.9980013324450366,
+      "support": 6000
+    },
+    "DoS Slowhttptest": {
+      "precision": 0.9736180904522613,
+      "recall": 0.9885204081632653,
+      "f1": 0.9810126582278481,
+      "support": 784
+    },
+    "DoS slowloris": {
+      "precision": 0.9812734082397003,
+      "recall": 0.9751861042183623,
+      "f1": 0.9782202862476664,
+      "support": 806
+    },
+    "FTP-Patator": {
+      "precision": 0.9955207166853304,
+      "recall": 0.998876404494382,
+      "f1": 0.997195737521032,
+      "support": 890
+    },
+    "PortScan": {
+      "precision": 0.9991668055324112,
+      "recall": 0.9993333333333333,
+      "f1": 0.9992500624947921,
+      "support": 6000
+    },
+    "SSH-Patator": {
+      "precision": 0.9937759336099585,
+      "recall": 0.9917184265010351,
+      "f1": 0.9927461139896373,
+      "support": 483
+    },
+    "Web Attack": {
+      "precision": 0.9667673716012085,
+      "recall": 0.9968847352024922,
+      "f1": 0.9815950920245399,
+      "support": 321
+    }
+  },
+  "benign_false_positive_rate": 0.030333333333333334,
+  "attack_detection_rate": 0.9994809464077166
+}
