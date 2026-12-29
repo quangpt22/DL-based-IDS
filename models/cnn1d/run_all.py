@@ -64,7 +64,8 @@ def run_dataset(name, settings, root=ROOT, resume=False, validation_only=False):
         def save_progress(trials):
             write_json(progress, dict(settings=settings, trials=trials))
 
-        cfg, trials = tune(d, settings, completed, save_progress, root / "checkpoints" / name)
+        cfg, trials = tune(d, settings, completed, save_progress,
+                           root / "checkpoints" / name, resume=resume)
         write_json(tuning, dict(settings=settings, selected=cfg, trials=trials))
     if validation_only:
         return []
@@ -81,7 +82,7 @@ def run_dataset(name, settings, root=ROOT, resume=False, validation_only=False):
                 rows.append(row)
                 continue
         print(name, prefix, flush=True)
-        model = fit(d, cfg, seed, root / "checkpoints" / name / prefix)
+        model = fit(d, cfg, seed, root / "checkpoints" / name / prefix, resume=resume)
         calibration = None
         if held:
             model.threshold, calibration = calibrate(

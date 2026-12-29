@@ -25,7 +25,8 @@ $python = ".\.venv\Scripts\python.exe"
 - Chạy thật cần data/data.py và data/processed_v1 của nhóm cùng các thư viện riêng của data.py. Module tìm load_split trong data rồi data.data. Không tự đọc CSV hay NPZ.
 - inspect_data kiểm tra train và val của cả năm dataset. Nếu thiếu lớp hoặc sai tên Web Attack, kiểm tra lại phiên bản dữ liệu với người phụ trách.
 - --validation-only chỉ tune và ghi tuning.json. Không dùng test để điều chỉnh cấu hình hoặc cách tính threshold.
-- --resume dùng lại tuning và các bộ kết quả đã đủ file. Chỉ dùng khi mã nguồn, dữ liệu và cấu hình giữ nguyên. Nếu thay đổi, lưu riêng kết quả cũ rồi chạy lại không có --resume.
+- Không có `--resume`, mọi lượt tuning và huấn luyện bắt đầu từ epoch 1, bỏ qua checkpoint cũ và vẫn ghi checkpoint mới.
+- `--resume` dùng lại tuning và các bộ kết quả đã đủ file. Chỉ dùng khi mã nguồn, dữ liệu và cấu hình giữ nguyên. Nếu thay đổi, lưu riêng kết quả cũ rồi chạy lại không có --resume.
 - Mặc định chạy cả năm bộ. Để chạy riêng dùng --dataset với normal, zeroday_DDoS, zeroday_PortScan, zeroday_Web_Attack hoặc zeroday_Bot. Khi đó bảng tổng hợp có hậu tố tên dataset.
 - Dùng --config đường_dẫn.yaml cho bản config riêng. device auto chọn CUDA nếu có, có thể đặt cpu. Giữ seed 0, 1, 2 cho lần chạy chính thức.
 

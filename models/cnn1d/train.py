@@ -8,7 +8,7 @@ from sklearn.metrics import f1_score
 from torch.utils.data import DataLoader, TensorDataset
 
 
-def train(model, X, y, Xv, yv, weights):
+def train(model, X, y, Xv, yv, weights, *, checkpoint_dir=None, resume=False):
     cfg, net, device = model.config, model.net, model.device
 
     def loader(x, target, shuffle):
@@ -55,11 +55,12 @@ def train(model, X, y, Xv, yv, weights):
     model.best_f1 = -1
     reference = -1
     stale = 0
-    folder = getattr(model, "resume_dir", None)
+    folder = checkpoint_dir
     elapsed = 0.0
     signature = (cfg, int(model.seed), model.classes_.tolist(), list(X.shape))
     if folder:
         folder.mkdir(parents=True, exist_ok=True)
+    if folder and resume:
         states = []
         paths = list(folder.glob("slot*.pt"))
         for path in paths:
