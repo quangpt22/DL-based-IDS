@@ -1,0 +1,92 @@
+{
+  "dataset": "normal",
+  "seed": 1,
+  "train_seconds": 155.07,
+  "reused_from_tune": false,
+  "config": {
+    "hidden_dims": [
+      256,
+      128
+    ],
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "epochs": 100,
+    "patience": 8,
+    "seed": 1
+  },
+  "accuracy": 0.9933376832995638,
+  "macro_f1": 0.9782502823776635,
+  "weighted_f1": 0.9937302769075878,
+  "per_class": {
+    "BENIGN": {
+      "precision": 0.9993151857558638,
+      "recall": 0.9728333333333333,
+      "f1": 0.9858964614475129,
+      "support": 6000
+    },
+    "Bot": {
+      "precision": 0.6854460093896714,
+      "recall": 1.0,
+      "f1": 0.8133704735376045,
+      "support": 292
+    },
+    "DDoS": {
+      "precision": 0.9996666111018503,
+      "recall": 0.9995,
+      "f1": 0.9995832986082174,
+      "support": 6000
+    },
+    "DoS GoldenEye": {
+      "precision": 0.9948420373952289,
+      "recall": 1.0,
+      "f1": 0.9974143503555268,
+      "support": 1543
+    },
+    "DoS Hulk": {
+      "precision": 0.9970049916805325,
+      "recall": 0.9986666666666667,
+      "f1": 0.9978351373855121,
+      "support": 6000
+    },
+    "DoS Slowhttptest": {
+      "precision": 0.9898089171974522,
+      "recall": 0.9910714285714286,
+      "f1": 0.9904397705544933,
+      "support": 784
+    },
+    "DoS slowloris": {
+      "precision": 0.9925465838509316,
+      "recall": 0.9913151364764268,
+      "f1": 0.9919304779639975,
+      "support": 806
+    },
+    "FTP-Patator": {
+      "precision": 0.9977578475336323,
+      "recall": 1.0,
+      "f1": 0.9988776655443322,
+      "support": 890
+    },
+    "PortScan": {
+      "precision": 0.9991669443518827,
+      "recall": 0.9995,
+      "f1": 0.999333444425929,
+      "support": 6000
+    },
+    "SSH-Patator": {
+      "precision": 0.9979253112033195,
+      "recall": 0.9958592132505176,
+      "f1": 0.9968911917098445,
+      "support": 483
+    },
+    "Web Attack": {
+      "precision": 0.9815950920245399,
+      "recall": 0.9968847352024922,
+      "f1": 0.9891808346213292,
+      "support": 321
+    }
+  },
+  "benign_false_positive_rate": 0.027166666666666665,
+  "attack_detection_rate": 0.9998269821359055,
+  "threshold": null
+}

@@ -1,0 +1,13 @@
+true\pred,BENIGN,Bot,DDoS,DoS GoldenEye,DoS Hulk,DoS Slowhttptest,DoS slowloris,FTP-Patator,PortScan,SSH-Patator,Web Attack,SUSPICIOUS
+BENIGN,5274,3,0,0,0,0,0,0,0,0,1,722
+Bot,0,180,0,0,0,0,0,0,0,0,0,112
+DDoS,0,0,0,0,0,0,0,0,0,0,0,0
+DoS GoldenEye,0,0,0,1434,0,1,0,0,0,0,0,107
+DoS Hulk,0,0,0,0,5738,0,0,0,0,0,0,262
+DoS Slowhttptest,0,0,0,0,0,735,4,0,0,0,0,46
+DoS slowloris,0,0,0,0,0,0,715,0,0,0,1,90
+FTP-Patator,0,0,0,0,0,0,0,879,0,0,0,10
+PortScan,0,0,0,0,0,0,0,0,5910,0,0,90
+SSH-Patator,0,0,0,0,0,0,0,0,0,450,0,33
+Web Attack,0,0,0,0,0,0,0,0,0,0,297,25
+SUSPICIOUS,4749,0,0,0,5277,0,0,0,0,0,0,29974

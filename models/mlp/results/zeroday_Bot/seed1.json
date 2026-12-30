@@ -1,0 +1,32 @@
+{
+  "dataset": "zeroday_Bot",
+  "seed": 1,
+  "train_seconds": 192.31,
+  "reused_from_tune": false,
+  "config": {
+    "hidden_dims": [
+      128,
+      64
+    ],
+    "lr": 0.0005,
+    "weight_decay": 0.0002,
+    "batch_size": 256,
+    "epochs": 100,
+    "patience": 8,
+    "seed": 1
+  },
+  "auroc": 0.27288923678313504,
+  "detection_rate": 0.0,
+  "false_alarm_rate": 0.051375446629895585,
+  "destination_breakdown": {
+    "SUSPICIOUS": 0,
+    "BENIGN": 1948
+  },
+  "destination_breakdown_pct": {
+    "SUSPICIOUS": 0.0,
+    "BENIGN": 1.0
+  },
+  "open_set_macro_f1": 0.843417908677505,
+  "known_macro_f1": 0.9881788417270625,
+  "threshold": 0.010226911898094769
+}

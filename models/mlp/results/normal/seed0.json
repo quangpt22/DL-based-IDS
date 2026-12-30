@@ -1,0 +1,92 @@
+{
+  "dataset": "normal",
+  "seed": 0,
+  "train_seconds": 219.44,
+  "reused_from_tune": true,
+  "config": {
+    "hidden_dims": [
+      256,
+      128
+    ],
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "epochs": 100,
+    "patience": 8,
+    "seed": 0
+  },
+  "accuracy": 0.9933376832995638,
+  "macro_f1": 0.9777456174691881,
+  "weighted_f1": 0.9937582740939502,
+  "per_class": {
+    "BENIGN": {
+      "precision": 0.9996572407883462,
+      "recall": 0.9721666666666666,
+      "f1": 0.9857203210815378,
+      "support": 6000
+    },
+    "Bot": {
+      "precision": 0.6774941995359629,
+      "recall": 1.0,
+      "f1": 0.8077455048409405,
+      "support": 292
+    },
+    "DDoS": {
+      "precision": 1.0,
+      "recall": 0.9998333333333334,
+      "f1": 0.9999166597216435,
+      "support": 6000
+    },
+    "DoS GoldenEye": {
+      "precision": 0.9948420373952289,
+      "recall": 1.0,
+      "f1": 0.9974143503555268,
+      "support": 1543
+    },
+    "DoS Hulk": {
+      "precision": 0.997005489935119,
+      "recall": 0.9988333333333334,
+      "f1": 0.9979185746399134,
+      "support": 6000
+    },
+    "DoS Slowhttptest": {
+      "precision": 0.9936061381074168,
+      "recall": 0.9910714285714286,
+      "f1": 0.9923371647509579,
+      "support": 784
+    },
+    "DoS slowloris": {
+      "precision": 0.9913151364764268,
+      "recall": 0.9913151364764268,
+      "f1": 0.9913151364764268,
+      "support": 806
+    },
+    "FTP-Patator": {
+      "precision": 0.9988776655443322,
+      "recall": 1.0,
+      "f1": 0.9994385176866929,
+      "support": 890
+    },
+    "PortScan": {
+      "precision": 0.9991669443518827,
+      "recall": 0.9995,
+      "f1": 0.999333444425929,
+      "support": 6000
+    },
+    "SSH-Patator": {
+      "precision": 0.9979296066252588,
+      "recall": 0.9979296066252588,
+      "f1": 0.9979296066252588,
+      "support": 483
+    },
+    "Web Attack": {
+      "precision": 0.975609756097561,
+      "recall": 0.9968847352024922,
+      "f1": 0.9861325115562404,
+      "support": 321
+    }
+  },
+  "benign_false_positive_rate": 0.027833333333333335,
+  "attack_detection_rate": 0.9999134910679528,
+  "threshold": null
+}

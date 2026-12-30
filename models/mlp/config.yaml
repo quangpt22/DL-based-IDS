@@ -1,0 +1,36 @@
+hidden_dims: [256, 128]
+lr: 0.001
+weight_decay: 0.0001
+batch_size: 256
+epochs: 100
+patience: 8
+
+seeds: [0, 1, 2]
+score_method: max_prob
+
+tuning:
+  enabled: true
+  seed: 0
+  metric: val_macro_f1
+  grid:
+    hidden_dims:
+      - [128, 64]
+      - [256, 128]
+    lr: [0.001, 0.0005]
+
+dataset_overrides:
+  normal:
+    lr: 0.001
+    hidden_dims: [256, 128]
+  zeroday_DDoS:
+    lr: 0.0005
+    weight_decay: 0.0005
+  zeroday_PortScan:
+    lr: 0.0005
+    batch_size: 512
+  zeroday_Web_Attack:
+    lr: 0.0003
+    patience: 12
+  zeroday_Bot:
+    lr: 0.0005
+    weight_decay: 0.0002

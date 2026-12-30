@@ -1,0 +1,36 @@
+{
+  "dataset": "zeroday_Web_Attack",
+  "seed": 1,
+  "train_seconds": 329.41,
+  "reused_from_tune": false,
+  "config": {
+    "hidden_dims": [
+      128,
+      64
+    ],
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "epochs": 100,
+    "patience": 12,
+    "seed": 1
+  },
+  "auroc": 0.9800213448742049,
+  "detection_rate": 0.94493700419972,
+  "false_alarm_rate": 0.02524480866726856,
+  "destination_breakdown": {
+    "SUSPICIOUS": 2025,
+    "BENIGN": 109,
+    "DoS GoldenEye": 7,
+    "SSH-Patator": 2
+  },
+  "destination_breakdown_pct": {
+    "SUSPICIOUS": 0.9449,
+    "BENIGN": 0.0509,
+    "DoS GoldenEye": 0.0033,
+    "SSH-Patator": 0.0009
+  },
+  "open_set_macro_f1": 0.9517355189152865,
+  "known_macro_f1": 0.9775958654905021,
+  "threshold": 0.018504622281917512
+}
