@@ -1,0 +1,146 @@
+{
+  "dataset": "zeroday_Web_Attack",
+  "holdout": "Web Attack",
+  "seed": 1,
+  "train_seconds": 694.9195964001119,
+  "known_macro_f1": 0.9784264749911514,
+  "ablation": {
+    "mlp_only": {
+      "auroc": 0.9577412713078892,
+      "detection_rate": 0.9402706486234251,
+      "false_alarm_rate": 0.03444683658587402,
+      "open_set_macro_f1": 0.7970273514815478
+    },
+    "ae_only": {
+      "auroc": 0.1647290115839628,
+      "detection_rate": 0.045730284647690154,
+      "false_alarm_rate": 0.6700465310090978,
+      "open_set_macro_f1": 0.7970273514815478
+    },
+    "hybrid": {
+      "auroc": 0.9964126034443271,
+      "detection_rate": 0.9813345776948204,
+      "false_alarm_rate": 0.0499687478297104,
+      "open_set_macro_f1": 0.7970273514815478
+    }
+  },
+  "destination_breakdown": {
+    "total_heldout": 2143,
+    "counts": {
+      "SUSPICIOUS": 2103,
+      "BENIGN": 36,
+      "DoS GoldenEye": 4
+    },
+    "rates": {
+      "SUSPICIOUS": 0.9813345776948204,
+      "BENIGN": 0.01679888007466169,
+      "DoS GoldenEye": 0.0018665422305179655
+    }
+  },
+  "thresholds": {
+    "mlp_threshold": 0.01000575180786023,
+    "ae_threshold": 0.12877166271209717
+  },
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "datasets": [
+      "normal",
+      "zeroday_DDoS",
+      "zeroday_PortScan",
+      "zeroday_Web_Attack",
+      "zeroday_Bot"
+    ],
+    "use_mlp_stub": false,
+    "mlp": {
+      "hidden_dims": [
+        256,
+        128
+      ],
+      "lr": 0.0003,
+      "batch_size": 256,
+      "epochs": 100,
+      "patience": 12,
+      "weight_decay": 0.0001,
+      "max_epochs": 100
+    },
+    "ae": {
+      "latent_dim": 16,
+      "hidden_dims": [
+        64,
+        32
+      ],
+      "lr": 0.001,
+      "batch_size": 256,
+      "epochs": 100,
+      "patience": 8,
+      "dropout": 0.1,
+      "weight_decay": 1e-05,
+      "max_epochs": 100
+    },
+    "tuning": {
+      "enabled": true,
+      "mlp_hidden_dims": [
+        [
+          64,
+          32
+        ],
+        [
+          128,
+          64
+        ],
+        [
+          256,
+          128
+        ]
+      ],
+      "ae_latent_dims": [
+        8,
+        16,
+        24
+      ],
+      "epochs": 30,
+      "patience": 5
+    },
+    "min_proxy_samples": 30,
+    "fallback_quantile": 0.95,
+    "dataset_overrides": {
+      "normal": {
+        "mlp": {
+          "lr": 0.001,
+          "hidden_dims": [
+            256,
+            128
+          ]
+        }
+      },
+      "zeroday_DDoS": {
+        "mlp": {
+          "lr": 0.0005,
+          "weight_decay": 0.0005
+        }
+      },
+      "zeroday_PortScan": {
+        "mlp": {
+          "lr": 0.0005,
+          "batch_size": 512
+        }
+      },
+      "zeroday_Web_Attack": {
+        "mlp": {
+          "lr": 0.0003,
+          "patience": 12
+        }
+      },
+      "zeroday_Bot": {
+        "mlp": {
+          "lr": 0.0005,
+          "weight_decay": 0.0002
+        }
+      }
+    }
+  }
+}
