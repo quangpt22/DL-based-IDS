@@ -1,0 +1,27 @@
+{
+  "dataset": "zeroday_Bot",
+  "holdout": "Bot",
+  "seed": 2,
+  "train_seconds": 59.6591771999374,
+  "known_macro_f1": 0.9953635297812673,
+  "ablation": {
+    "mlp_only": {
+      "auroc": 0.521133812457221,
+      "detection_rate": 0.0,
+      "false_alarm_rate": 0.03333333333333333,
+      "open_set_macro_f1": 0.42187954611579864
+    },
+    "ae_only": {
+      "auroc": 0.7028042436687201,
+      "detection_rate": 0.614476386036961,
+      "false_alarm_rate": 0.14633333333333334,
+      "open_set_macro_f1": 0.7289381223466624
+    },
+    "hybrid": {
+      "auroc": 0.6870266940451746,
+      "detection_rate": 0.614476386036961,
+      "false_alarm_rate": 0.16683333333333333,
+      "open_set_macro_f1": 0.7141588200880624
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "dataset": "zeroday_PortScan",
+  "holdout": "PortScan",
+  "seed": 1,
+  "train_seconds": 47.99918760010041,
+  "known_macro_f1": 0.9767627998176664,
+  "ablation": {
+    "mlp_only": {
+      "auroc": 0.8858853937499999,
+      "detection_rate": 0.038175,
+      "false_alarm_rate": 0.0655,
+      "open_set_macro_f1": 0.14838738933736556
+    },
+    "ae_only": {
+      "auroc": 0.8704364729166667,
+      "detection_rate": 0.51195,
+      "false_alarm_rate": 0.07666666666666666,
+      "open_set_macro_f1": 0.5143994449412351
+    },
+    "hybrid": {
+      "auroc": 0.8162593750000001,
+      "detection_rate": 0.5154,
+      "false_alarm_rate": 0.13316666666666666,
+      "open_set_macro_f1": 0.5057341433887015
+    }
+  }
+}

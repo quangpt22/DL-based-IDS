@@ -1,0 +1,61 @@
+seeds: [0, 1, 2]
+datasets:
+  - normal
+  - zeroday_DDoS
+  - zeroday_PortScan
+  - zeroday_Web_Attack
+  - zeroday_Bot
+
+# Use sklearn stub while models/mlp is not merged; set to false once ready
+use_mlp_stub: true
+
+mlp:
+  hidden_dims: [128, 64]
+  lr: 0.001
+  batch_size: 256
+  max_epochs: 50
+  patience: 7
+  weight_decay: 0.0001
+
+ae:
+  latent_dim: 16
+  hidden_dims: [64, 32]
+  lr: 0.001
+  batch_size: 256
+  max_epochs: 60
+  patience: 8
+  dropout: 0.1
+  weight_decay: 0.00001
+
+tuning:
+  enabled: true
+  mlp_hidden_dims: [[64, 32], [128, 64]]
+  ae_latent_dims: [8, 16, 24]
+  max_epochs: 30
+  patience: 5
+
+# Threshold fallback when a proxy group on val has < min_proxy_samples
+min_proxy_samples: 30
+fallback_quantile: 0.95
+
+dataset_overrides:
+  normal:
+    mlp:
+      lr: 0.001
+      hidden_dims: [256, 128]
+  zeroday_DDoS:
+    mlp:
+      lr: 0.0005
+      weight_decay: 0.0005
+  zeroday_PortScan:
+    mlp:
+      lr: 0.0005
+      batch_size: 512
+  zeroday_Web_Attack:
+    mlp:
+      lr: 0.0003
+      patience: 12
+  zeroday_Bot:
+    mlp:
+      lr: 0.0005
+      weight_decay: 0.0002

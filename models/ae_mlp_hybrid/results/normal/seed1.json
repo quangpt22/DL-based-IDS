@@ -1,0 +1,11 @@
+{
+  "dataset": "normal",
+  "seed": 1,
+  "train_seconds": 48.74186770012602,
+  "macro_f1": 0.8351240859996133,
+  "macro_f1_unflagged": 0.9992931121136848,
+  "rejection_rate": 0.08334764243277586,
+  "mlp_standalone": {
+    "macro_f1": 0.9824891962301046
+  }
+}

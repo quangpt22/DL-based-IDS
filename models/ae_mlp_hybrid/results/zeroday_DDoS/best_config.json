@@ -1,0 +1,26 @@
+{
+  "mlp": {
+    "hidden_dims": [
+      128,
+      64
+    ],
+    "lr": 0.0005,
+    "batch_size": 256,
+    "max_epochs": 50,
+    "patience": 7,
+    "weight_decay": 0.0005
+  },
+  "ae": {
+    "latent_dim": 8,
+    "hidden_dims": [
+      64,
+      32
+    ],
+    "lr": 0.001,
+    "batch_size": 256,
+    "max_epochs": 60,
+    "patience": 8,
+    "dropout": 0.1,
+    "weight_decay": 1e-05
+  }
+}

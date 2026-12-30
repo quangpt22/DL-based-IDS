@@ -1,0 +1,27 @@
+{
+  "dataset": "zeroday_DDoS",
+  "holdout": "DDoS",
+  "seed": 2,
+  "train_seconds": 44.38226930005476,
+  "known_macro_f1": 0.9798810464684078,
+  "ablation": {
+    "mlp_only": {
+      "auroc": 0.8758721604166667,
+      "detection_rate": 0.53055,
+      "false_alarm_rate": 0.051833333333333335,
+      "open_set_macro_f1": 0.5316147310666791
+    },
+    "ae_only": {
+      "auroc": 0.9778988083333333,
+      "detection_rate": 0.997575,
+      "false_alarm_rate": 0.23383333333333334,
+      "open_set_macro_f1": 0.9206428037783465
+    },
+    "hybrid": {
+      "auroc": 0.7854280625,
+      "detection_rate": 0.827875,
+      "false_alarm_rate": 0.269,
+      "open_set_macro_f1": 0.6970862370481663
+    }
+  }
+}

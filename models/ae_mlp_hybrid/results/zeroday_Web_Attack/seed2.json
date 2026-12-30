@@ -1,0 +1,27 @@
+{
+  "dataset": "zeroday_Web_Attack",
+  "holdout": "Web Attack",
+  "seed": 2,
+  "train_seconds": 51.315235499991104,
+  "known_macro_f1": 0.9780345112814516,
+  "ablation": {
+    "mlp_only": {
+      "auroc": 0.981920671955203,
+      "detection_rate": 0.923005132991134,
+      "false_alarm_rate": 0.045,
+      "open_set_macro_f1": 0.9321818703452522
+    },
+    "ae_only": {
+      "auroc": 0.5557691709441592,
+      "detection_rate": 0.10685954269715352,
+      "false_alarm_rate": 0.159,
+      "open_set_macro_f1": 0.45820332509298234
+    },
+    "hybrid": {
+      "auroc": 0.987276948203453,
+      "detection_rate": 0.9650023331777882,
+      "false_alarm_rate": 0.19566666666666666,
+      "open_set_macro_f1": 0.8267413899911391
+    }
+  }
+}
