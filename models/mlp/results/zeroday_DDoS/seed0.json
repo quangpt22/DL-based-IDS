@@ -1,0 +1,34 @@
+{
+  "dataset": "zeroday_DDoS",
+  "seed": 0,
+  "train_seconds": 151.35,
+  "reused_from_tune": true,
+  "config": {
+    "hidden_dims": [
+      128,
+      64
+    ],
+    "lr": 0.0005,
+    "weight_decay": 0.0005,
+    "batch_size": 256,
+    "epochs": 100,
+    "patience": 8,
+    "seed": 0
+  },
+  "auroc": 0.9547102415761926,
+  "detection_rate": 0.8854,
+  "false_alarm_rate": 0.0807128336000692,
+  "destination_breakdown": {
+    "SUSPICIOUS": 35416,
+    "BENIGN": 329,
+    "DoS Hulk": 4255
+  },
+  "destination_breakdown_pct": {
+    "SUSPICIOUS": 0.8854,
+    "BENIGN": 0.0082,
+    "DoS Hulk": 0.1064
+  },
+  "open_set_macro_f1": 0.9060962997166506,
+  "known_macro_f1": 0.9731900814386991,
+  "threshold": 0.014014751932840073
+}
