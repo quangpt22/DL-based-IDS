@@ -1,0 +1,267 @@
+{
+  "dataset": "normal",
+  "seed": 0,
+  "train_seconds": 320.0107918998692,
+  "accuracy": 0.9204299598200487,
+  "macro_f1": 0.8659763520872937,
+  "weighted_f1": 0.9554152515220504,
+  "benign_fpr": 0.25916666666666666,
+  "attack_detection_rate": 1.0,
+  "per_class": {
+    "SUSPICIOUS": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+    },
+    "BENIGN": {
+      "precision": 1.0,
+      "recall": 0.7408333333333333,
+      "f1": 0.8511249401627573,
+      "support": 6000
+    },
+    "Bot": {
+      "precision": 0.985,
+      "recall": 0.6746575342465754,
+      "f1": 0.8008130081300813,
+      "support": 292
+    },
+    "DDoS": {
+      "precision": 1.0,
+      "recall": 0.9903333333333333,
+      "f1": 0.9951431920951265,
+      "support": 6000
+    },
+    "DoS GoldenEye": {
+      "precision": 1.0,
+      "recall": 0.9384316267012314,
+      "f1": 0.9682380474757606,
+      "support": 1543
+    },
+    "DoS Hulk": {
+      "precision": 1.0,
+      "recall": 0.9678333333333333,
+      "f1": 0.9836537647158465,
+      "support": 6000
+    },
+    "DoS Slowhttptest": {
+      "precision": 0.9985528219971056,
+      "recall": 0.8801020408163265,
+      "f1": 0.9355932203389831,
+      "support": 784
+    },
+    "DoS slowloris": {
+      "precision": 0.9922279792746114,
+      "recall": 0.9503722084367245,
+      "f1": 0.9708491761723701,
+      "support": 806
+    },
+    "FTP-Patator": {
+      "precision": 1.0,
+      "recall": 0.9426966292134832,
+      "f1": 0.9705031810294968,
+      "support": 890
+    },
+    "PortScan": {
+      "precision": 0.999662447257384,
+      "recall": 0.9871666666666666,
+      "f1": 0.9933752620545073,
+      "support": 6000
+    },
+    "SSH-Patator": {
+      "precision": 1.0,
+      "recall": 0.9316770186335404,
+      "f1": 0.9646302250803859,
+      "support": 483
+    },
+    "Web Attack": {
+      "precision": 1.0,
+      "recall": 0.9190031152647975,
+      "f1": 0.9577922077922078,
+      "support": 321
+    }
+  },
+  "macro_f1_unflagged": 0.9984229114143645,
+  "rejection_rate": 0.07915793811600673,
+  "mlp_standalone": {
+    "accuracy": 0.9918953260757581,
+    "macro_f1": 0.9722343706846522,
+    "weighted_f1": 0.9923715951607036,
+    "benign_fpr": 0.028166666666666666,
+    "attack_detection_rate": 0.9993511830096458,
+    "per_class": {
+      "BENIGN": {
+        "precision": 0.9974341430037632,
+        "recall": 0.9718333333333333,
+        "f1": 0.9844673307445552,
+        "support": 6000
+      },
+      "Bot": {
+        "precision": 0.6759259259259259,
+        "recall": 1.0,
+        "f1": 0.8066298342541437,
+        "support": 292
+      },
+      "DDoS": {
+        "precision": 0.9998332777592531,
+        "recall": 0.9995,
+        "f1": 0.9996666111018503,
+        "support": 6000
+      },
+      "DoS GoldenEye": {
+        "precision": 0.9954838709677419,
+        "recall": 1.0,
+        "f1": 0.9977368250889105,
+        "support": 1543
+      },
+      "DoS Hulk": {
+        "precision": 0.9994963908007386,
+        "recall": 0.9923333333333333,
+        "f1": 0.9959019821025341,
+        "support": 6000
+      },
+      "DoS Slowhttptest": {
+        "precision": 0.9910714285714286,
+        "recall": 0.9910714285714286,
+        "f1": 0.9910714285714286,
+        "support": 784
+      },
+      "DoS slowloris": {
+        "precision": 0.990086741016109,
+        "recall": 0.9913151364764268,
+        "f1": 0.990700557966522,
+        "support": 806
+      },
+      "FTP-Patator": {
+        "precision": 0.9988776655443322,
+        "recall": 1.0,
+        "f1": 0.9994385176866929,
+        "support": 890
+      },
+      "PortScan": {
+        "precision": 0.999000499750125,
+        "recall": 0.9995,
+        "f1": 0.9992501874531368,
+        "support": 6000
+      },
+      "SSH-Patator": {
+        "precision": 0.9979296066252588,
+        "recall": 0.9979296066252588,
+        "f1": 0.9979296066252588,
+        "support": 483
+      },
+      "Web Attack": {
+        "precision": 0.8722826086956522,
+        "recall": 1.0,
+        "f1": 0.9317851959361393,
+        "support": 321
+      }
+    }
+  },
+  "thresholds": {
+    "mlp_threshold": 0.007529917626550309,
+    "ae_threshold": 0.07230580598115921
+  },
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "datasets": [
+      "normal",
+      "zeroday_DDoS",
+      "zeroday_PortScan",
+      "zeroday_Web_Attack",
+      "zeroday_Bot"
+    ],
+    "use_mlp_stub": false,
+    "mlp": {
+      "hidden_dims": [
+        256,
+        128
+      ],
+      "lr": 0.001,
+      "batch_size": 256,
+      "epochs": 100,
+      "patience": 7,
+      "weight_decay": 0.0001,
+      "max_epochs": 100
+    },
+    "ae": {
+      "latent_dim": 16,
+      "hidden_dims": [
+        64,
+        32
+      ],
+      "lr": 0.001,
+      "batch_size": 256,
+      "epochs": 100,
+      "patience": 8,
+      "dropout": 0.1,
+      "weight_decay": 1e-05,
+      "max_epochs": 100
+    },
+    "tuning": {
+      "enabled": true,
+      "mlp_hidden_dims": [
+        [
+          64,
+          32
+        ],
+        [
+          128,
+          64
+        ],
+        [
+          256,
+          128
+        ]
+      ],
+      "ae_latent_dims": [
+        8,
+        16,
+        24
+      ],
+      "epochs": 30,
+      "patience": 5
+    },
+    "min_proxy_samples": 30,
+    "fallback_quantile": 0.95,
+    "dataset_overrides": {
+      "normal": {
+        "mlp": {
+          "lr": 0.001,
+          "hidden_dims": [
+            256,
+            128
+          ]
+        }
+      },
+      "zeroday_DDoS": {
+        "mlp": {
+          "lr": 0.0005,
+          "weight_decay": 0.0005
+        }
+      },
+      "zeroday_PortScan": {
+        "mlp": {
+          "lr": 0.0005,
+          "batch_size": 512
+        }
+      },
+      "zeroday_Web_Attack": {
+        "mlp": {
+          "lr": 0.0003,
+          "patience": 12
+        }
+      },
+      "zeroday_Bot": {
+        "mlp": {
+          "lr": 0.0005,
+          "weight_decay": 0.0002
+        }
+      }
+    }
+  }
+}

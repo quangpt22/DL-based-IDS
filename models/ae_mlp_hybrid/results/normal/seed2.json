@@ -1,0 +1,267 @@
+{
+  "dataset": "normal",
+  "seed": 2,
+  "train_seconds": 239.01253720000386,
+  "accuracy": 0.9237611181702668,
+  "macro_f1": 0.8591297607239391,
+  "weighted_f1": 0.9569523943646859,
+  "benign_fpr": 0.2305,
+  "attack_detection_rate": 1.0,
+  "per_class": {
+    "SUSPICIOUS": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+    },
+    "BENIGN": {
+      "precision": 1.0,
+      "recall": 0.7695,
+      "f1": 0.8697372139022322,
+      "support": 6000
+    },
+    "Bot": {
+      "precision": 0.9752475247524752,
+      "recall": 0.6746575342465754,
+      "f1": 0.7975708502024291,
+      "support": 292
+    },
+    "DDoS": {
+      "precision": 1.0,
+      "recall": 0.9971666666666666,
+      "f1": 0.998581323541684,
+      "support": 6000
+    },
+    "DoS GoldenEye": {
+      "precision": 1.0,
+      "recall": 0.966299416720674,
+      "f1": 0.982860909690178,
+      "support": 1543
+    },
+    "DoS Hulk": {
+      "precision": 1.0,
+      "recall": 0.9663333333333334,
+      "f1": 0.9828784539752501,
+      "support": 6000
+    },
+    "DoS Slowhttptest": {
+      "precision": 0.9986320109439124,
+      "recall": 0.9311224489795918,
+      "f1": 0.9636963696369637,
+      "support": 784
+    },
+    "DoS slowloris": {
+      "precision": 0.99800796812749,
+      "recall": 0.6215880893300249,
+      "f1": 0.7660550458715596,
+      "support": 806
+    },
+    "FTP-Patator": {
+      "precision": 1.0,
+      "recall": 0.9685393258426966,
+      "f1": 0.9840182648401826,
+      "support": 890
+    },
+    "PortScan": {
+      "precision": 0.999663129526697,
+      "recall": 0.9891666666666666,
+      "f1": 0.9943871994638519,
+      "support": 6000
+    },
+    "SSH-Patator": {
+      "precision": 1.0,
+      "recall": 0.9937888198757764,
+      "f1": 0.9968847352024922,
+      "support": 483
+    },
+    "Web Attack": {
+      "precision": 0.9967320261437909,
+      "recall": 0.9501557632398754,
+      "f1": 0.9728867623604466,
+      "support": 321
+    }
+  },
+  "macro_f1_unflagged": 0.9983125374930946,
+  "rejection_rate": 0.07589546344311275,
+  "mlp_standalone": {
+    "accuracy": 0.9917236168824479,
+    "macro_f1": 0.9704525504006917,
+    "weighted_f1": 0.9922244323185033,
+    "benign_fpr": 0.028833333333333332,
+    "attack_detection_rate": 0.9998702366019292,
+    "per_class": {
+      "BENIGN": {
+        "precision": 0.9994854202401372,
+        "recall": 0.9711666666666666,
+        "f1": 0.9851225697379543,
+        "support": 6000
+      },
+      "Bot": {
+        "precision": 0.6790697674418604,
+        "recall": 1.0,
+        "f1": 0.8088642659279779,
+        "support": 292
+      },
+      "DDoS": {
+        "precision": 0.9995000833194467,
+        "recall": 0.9996666666666667,
+        "f1": 0.9995833680526622,
+        "support": 6000
+      },
+      "DoS GoldenEye": {
+        "precision": 0.9935608499678042,
+        "recall": 1.0,
+        "f1": 0.9967700258397932,
+        "support": 1543
+      },
+      "DoS Hulk": {
+        "precision": 0.9994963062458025,
+        "recall": 0.9921666666666666,
+        "f1": 0.9958179993308799,
+        "support": 6000
+      },
+      "DoS Slowhttptest": {
+        "precision": 0.98856416772554,
+        "recall": 0.9923469387755102,
+        "f1": 0.9904519414385742,
+        "support": 784
+      },
+      "DoS slowloris": {
+        "precision": 0.9925280199252802,
+        "recall": 0.988833746898263,
+        "f1": 0.9906774394033562,
+        "support": 806
+      },
+      "FTP-Patator": {
+        "precision": 1.0,
+        "recall": 0.998876404494382,
+        "f1": 0.9994378864530635,
+        "support": 890
+      },
+      "PortScan": {
+        "precision": 0.999333444425929,
+        "recall": 0.9995,
+        "f1": 0.9994167152737272,
+        "support": 6000
+      },
+      "SSH-Patator": {
+        "precision": 0.9938271604938271,
+        "recall": 1.0,
+        "f1": 0.9969040247678018,
+        "support": 483
+      },
+      "Web Attack": {
+        "precision": 0.8381201044386423,
+        "recall": 1.0,
+        "f1": 0.9119318181818182,
+        "support": 321
+      }
+    }
+  },
+  "thresholds": {
+    "mlp_threshold": 0.013813641881112004,
+    "ae_threshold": 0.07545943558216095
+  },
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "datasets": [
+      "normal",
+      "zeroday_DDoS",
+      "zeroday_PortScan",
+      "zeroday_Web_Attack",
+      "zeroday_Bot"
+    ],
+    "use_mlp_stub": false,
+    "mlp": {
+      "hidden_dims": [
+        256,
+        128
+      ],
+      "lr": 0.001,
+      "batch_size": 256,
+      "epochs": 100,
+      "patience": 7,
+      "weight_decay": 0.0001,
+      "max_epochs": 100
+    },
+    "ae": {
+      "latent_dim": 16,
+      "hidden_dims": [
+        64,
+        32
+      ],
+      "lr": 0.001,
+      "batch_size": 256,
+      "epochs": 100,
+      "patience": 8,
+      "dropout": 0.1,
+      "weight_decay": 1e-05,
+      "max_epochs": 100
+    },
+    "tuning": {
+      "enabled": true,
+      "mlp_hidden_dims": [
+        [
+          64,
+          32
+        ],
+        [
+          128,
+          64
+        ],
+        [
+          256,
+          128
+        ]
+      ],
+      "ae_latent_dims": [
+        8,
+        16,
+        24
+      ],
+      "epochs": 30,
+      "patience": 5
+    },
+    "min_proxy_samples": 30,
+    "fallback_quantile": 0.95,
+    "dataset_overrides": {
+      "normal": {
+        "mlp": {
+          "lr": 0.001,
+          "hidden_dims": [
+            256,
+            128
+          ]
+        }
+      },
+      "zeroday_DDoS": {
+        "mlp": {
+          "lr": 0.0005,
+          "weight_decay": 0.0005
+        }
+      },
+      "zeroday_PortScan": {
+        "mlp": {
+          "lr": 0.0005,
+          "batch_size": 512
+        }
+      },
+      "zeroday_Web_Attack": {
+        "mlp": {
+          "lr": 0.0003,
+          "patience": 12
+        }
+      },
+      "zeroday_Bot": {
+        "mlp": {
+          "lr": 0.0005,
+          "weight_decay": 0.0002
+        }
+      }
+    }
+  }
+}
